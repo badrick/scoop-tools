@@ -1,0 +1,23 @@
+{
+    "version": "6.70.7.2",
+    "description": "Lyrics and chords formatting program that generates lead sheets (PDF) from ChordPro text files",
+    "homepage": "https://www.chordpro.org/",
+    "license": "Artistic-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/ChordPro/chordpro/releases/download/R6.101.0/ChordPro-Installer-6-101-0-1-msw-x64.exe",
+            "hash": "CBCBB92A139490E8AAC6F30F5F2BE8B567DEE22C217ACE62E91EE37E5645EAD9"
+        }
+    },
+    "innosetup": true,
+    "bin": "chordpro.exe",
+    "shortcuts": [
+        [
+            "wxchordpro.exe",
+            "ChordPro"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/ChordPro/chordpro"
+    }
+}
