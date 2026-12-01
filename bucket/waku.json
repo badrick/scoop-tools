@@ -1,0 +1,44 @@
+{
+    "version": "0.12.7",
+    "description": "Quickshell-compatible desktop shell runtime for Windows. Build bars, panels, launchers and docks in QML on Qt 6.",
+    "homepage": "https://github.com/JanDeDobbeleer/waku",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/JanDeDobbeleer/waku/releases/download/v0.12.7/waku-x64.msix#/dl.7z",
+            "hash": "b1ca14b06dc240ad69a2b9a6f51c4612bd0f47b1a2c04075120acc3449424c2c"
+        },
+        "arm64": {
+            "url": "https://github.com/JanDeDobbeleer/waku/releases/download/v0.12.7/waku-arm64.msix#/dl.7z",
+            "hash": "c07f6341cec9a00005b8cb9ea6042a163f81d7ed574dea7db72e79924f8b9332"
+        }
+    },
+    "pre_install": "Remove-Item -LiteralPath \"$dir\\AppxMetadata\", \"$dir\\AppxBlockMap.xml\", \"$dir\\AppxSignature.p7x\", \"$dir\\[Content_Types].xml\" -Recurse -Force -ErrorAction SilentlyContinue",
+    "bin": [
+        "waku.exe",
+        "wakuc.exe",
+        "wakukeys.exe"
+    ],
+    "shortcuts": [
+        [
+            "waku.exe",
+            "waku"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/JanDeDobbeleer/waku"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/JanDeDobbeleer/waku/releases/download/v$version/waku-x64.msix#/dl.7z"
+            },
+            "arm64": {
+                "url": "https://github.com/JanDeDobbeleer/waku/releases/download/v$version/waku-arm64.msix#/dl.7z"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/checksums.txt"
+        }
+    }
+}
